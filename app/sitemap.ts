@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/ai`, priority: 0.7 },
     { url: `${SITE_URL}/roadmap`, priority: 0.7 },
     { url: `${SITE_URL}/about`, priority: 0.7 },
+    { url: `${SITE_URL}/team`, priority: 0.5 },
     { url: `${SITE_URL}/blog`, priority: 0.7 },
     { url: `${SITE_URL}/insights`, priority: 0.7 },
     { url: `${SITE_URL}/books`, priority: 0.6 },
