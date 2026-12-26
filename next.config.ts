@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // The founder's portfolio is one self-contained HTML file in public/.
+  async rewrites() {
+    return [{ source: "/portfolio", destination: "/portfolio.html" }];
+  },
+
   async redirects() {
     return [
       // -----------------------------
