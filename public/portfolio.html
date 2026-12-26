@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Morenikeji Odewale (Solfligh) — Full-Stack Developer</title>
+<meta name="description" content="Full-stack developer in Lagos, Nigeria. Websites, web apps, APIs, AI integrations and business automation for small businesses, startups and online brands worldwide." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5;
+    --ink:#101826; --muted:#526173; --line:#dbe2ea;
+    --accent:#087a5b; --accent-ink:#ffffff; --accent-soft:#e2f2ec;
+    --amber:#b45309; --amber-soft:#fdf0dd;
+    --navy:#0e1b2e; --navy-ink:#f2f6fb; --navy-muted:#a9bccd;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a111e; --surface:#111c2e; --surface2:#16243a;
+      --ink:#eef3f9; --muted:#a3b2c6; --line:#24344c;
+      --accent:#2fbf94; --accent-ink:#06231a; --accent-soft:#12352c;
+      --amber:#f2b15c; --amber-soft:#382a16;
+      --navy:#0e1b2e; --navy-ink:#f2f6fb; --navy-muted:#a9bccd;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* Hero */
+  .hero{background:var(--navy);color:var(--navy-ink);padding:56px 0 48px}
+  .hero .wrap{display:grid;gap:36px}
+  @media(min-width:860px){ .hero .wrap{grid-template-columns:1.25fr .85fr;align-items:start} .hero{padding:72px 0 60px} }
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;
+    background:rgba(47,191,148,.14);color:#5fd8b4;border:1px solid rgba(95,216,180,.35);
+    padding:7px 13px;border-radius:999px}
+  .avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf94}
+  h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:18px 0 6px;letter-spacing:-.02em;font-weight:800}
+  h1 .aka{color:#5fd8b4}
+  .role{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;color:#cfe0f2;margin:0 0 16px}
+  .lede{color:var(--navy-muted);font-size:1.05rem;max-width:36rem;margin:0 0 26px}
+  .lede strong{color:var(--navy-ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:12px 22px;border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+  .btn-primary{background:#2fbf94;color:#05241b}
+  .btn-primary:hover{background:#45d3a6}
+  .btn-ghost{background:transparent;color:var(--navy-ink);border-color:#3a506e}
+  .btn-ghost:hover{border-color:#5fd8b4}
+  .meta{margin-top:22px;color:var(--navy-muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta span::before{content:"·";margin-right:18px;color:#4a6484}
+  .meta span:first-child::before{content:"";margin:0}
+
+  .proof-card{background:#12253f;border:1px solid #243d5e;border-radius:var(--radius);padding:22px}
+  .proof-card h2{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#7fa3c7;margin:0 0 14px}
+  .proof-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .proof-card li{border-top:1px solid #20395c;padding-top:14px}
+  .proof-card li:first-child{border-top:0;padding-top:0}
+  .proof-card .name{font-weight:800;font-size:1.05rem}
+  .proof-card .desc{color:var(--navy-muted);font-size:.92rem}
+  .proof-card a{color:#5fd8b4;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+  .proof-card a:hover{text-decoration:underline}
+
+  /* Sections */
+  section{padding:52px 0 8px}
+  .sec-head{margin-bottom:24px;max-width:44rem}
+  .sec-head h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 8px;letter-spacing:-.015em;line-height:1.2}
+  .sec-head p{color:var(--muted);margin:0}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+
+  .who{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .who div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:700}
+  .who small{display:block;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.45}
+
+  .services{display:grid;gap:12px}
+  @media(min-width:720px){.services{grid-template-columns:1fr 1fr}}
+  .service{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:14px}
+  .service .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.9rem;padding-top:2px}
+  .service h3{margin:0 0 4px;font-size:1.02rem}
+  .service p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* Featured product */
+  .featured{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .featured-top{padding:28px 24px 0}
+  @media(min-width:720px){.featured-top{padding:36px 36px 0}}
+  .featured h3{font-size:clamp(1.6rem,4.5vw,2.2rem);margin:0 0 4px;letter-spacing:-.02em}
+  .featured .sub{font-weight:700;color:var(--accent);margin:0 0 12px}
+  .featured .intro{color:var(--muted);max-width:46rem;margin:0 0 20px}
+  .featured .links{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:26px}
+  .chip-link{display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:10px;
+    border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;text-decoration:none;font-size:.94rem}
+  .chip-link:hover{border-color:var(--accent);color:var(--accent)}
+  .featured-grid{display:grid;border-top:1px solid var(--line)}
+  @media(min-width:860px){.featured-grid{grid-template-columns:1fr 1fr}}
+  .featured-grid>div{padding:24px}
+  @media(min-width:720px){.featured-grid>div{padding:28px 36px}}
+  .featured-grid>div+div{border-top:1px solid var(--line)}
+  @media(min-width:860px){.featured-grid>div+div{border-top:0;border-left:1px solid var(--line)}}
+  .featured-grid h4{margin:0 0 14px;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .stack{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.94rem}
+  .stack b{color:var(--ink)}
+  .stack span{color:var(--muted)}
+  .highlights{margin:0;padding-left:20px;display:grid;gap:10px;font-size:.96rem;color:var(--muted)}
+  .highlights strong{color:var(--ink)}
+
+  .more-work{display:grid;gap:12px;margin-top:12px}
+  @media(min-width:720px){.more-work{grid-template-columns:1fr 1fr}}
+  .work-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .work-card h3{margin:0 0 6px;font-size:1.05rem}
+  .work-card p{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+  .work-card a{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+  .work-card a:hover{text-decoration:underline}
+
+  /* Pricing */
+  .packages{display:grid;gap:14px;align-items:stretch}
+  @media(min-width:860px){.packages{grid-template-columns:repeat(3,1fr)}}
+  .pkg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .pkg.featured-pkg{border:2px solid var(--accent)}
+  .pkg .pkg-name{font-weight:800;font-size:1.05rem;margin:0}
+  .pkg .for{color:var(--muted);font-size:.92rem;margin:4px 0 16px}
+  .price{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .pkg ul{list-style:none;margin:18px 0;padding:0;display:grid;gap:9px;font-size:.94rem;color:var(--muted);flex:1}
+  .pkg ul li{padding-left:24px;position:relative}
+  .pkg ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .pkg .terms{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .pkg .terms span{font-size:.82rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:5px 11px}
+  .pkg .btn{width:100%}
+  .btn-outline{background:transparent;color:var(--accent);border-color:var(--accent)}
+  .btn-outline:hover{background:var(--accent-soft)}
+  .btn-solid{background:var(--accent);color:var(--accent-ink)}
+  .btn-solid:hover{filter:brightness(1.08)}
+  .popular{align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--amber);background:var(--amber-soft);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .pricing-note{color:var(--muted);font-size:.94rem;margin-top:16px;max-width:46rem}
+
+  /* How I work */
+  .how{display:grid;gap:12px}
+  @media(min-width:720px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .how h3{margin:0 0 6px;font-size:1rem}
+  .how p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* Contact */
+  .contact{background:var(--navy);color:var(--navy-ink);border-radius:22px;padding:36px 24px;margin:52px 0 0;text-align:center}
+  @media(min-width:720px){.contact{padding:48px 40px}}
+  .contact h2{font-size:clamp(1.6rem,4.5vw,2.2rem);margin:0 0 10px;letter-spacing:-.02em}
+  .contact p{color:var(--navy-muted);max-width:34rem;margin:0 auto 24px}
+  .contact .cta-row{justify-content:center}
+  .email-line{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:#cfe0f2;word-break:break-all}
+  .copy-btn{background:transparent;border:1px solid #3a506e;color:var(--navy-ink);border-radius:10px;
+    min-height:44px;padding:10px 18px;font-weight:700;font-family:inherit;cursor:pointer;font-size:.95rem}
+  .copy-btn:hover{border-color:#5fd8b4}
+
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.92rem}
+  .foot-grid{display:grid;gap:18px}
+  @media(min-width:720px){.foot-grid{grid-template-columns:1.2fr 1fr 1fr}}
+  footer h3{color:var(--ink);font-size:.9rem;margin:0 0 8px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  footer a{font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="avail">Available for new projects</span>
+      <h1>Morenikeji Odewale <span class="aka">(Solfligh)</span></h1>
+      <p class="role">Full-Stack Developer &amp; Software Engineer</p>
+      <p class="lede">I build <strong>websites, web applications, APIs and business automation systems</strong> — and fix, maintain and improve the ones you already rely on. I take ideas from concept to a working, deployed product.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:support@solflightech.org?subject=Project%20enquiry%20for%20Solfligh">Start a project →</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
+      <div class="meta">
+        <span>Lagos, Nigeria · WAT (UTC+1)</span>
+        <span>Remote, worldwide</span>
+        <span>6–8 hours/day</span>
+      </div>
+    </div>
+    <aside class="proof-card" aria-label="Live proof of work">
+      <h2>Live proof, not promises</h2>
+      <ul>
+        <li>
+          <div class="name">Jèrè</div>
+          <div class="desc">Offline-first business management platform for Nigerian SMEs — sales, expenses, inventory and profit.</div>
+          <a href="https://www.jèrè.com" target="_blank" rel="noopener">Visit jèrè.com ↗</a>
+        </li>
+        <li>
+          <div class="name">Solfligh Tech</div>
+          <div class="desc">My company site and portfolio home.</div>
+          <a href="https://solflightech.org" target="_blank" rel="noopener">Visit solflightech.org ↗</a>
+        </li>
+        <li>
+          <div class="name">GitHub</div>
+          <div class="desc">Code and projects under @Solfligh.</div>
+          <a href="https://github.com/Solfligh" target="_blank" rel="noopener">github.com/Solfligh ↗</a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="who-h">
+    <div class="sec-head">
+      <span class="tag">who I help</span>
+      <h2 id="who-h">Technology that solves a real business problem</h2>
+      <p>I work with people who need software that automates operations, removes manual work and helps them scale — without overbuilding.</p>
+    </div>
+    <div class="who">
+      <div>Small businesses<small>Fixes, websites and tools that keep daily operations running</small></div>
+      <div>Startups<small>MVP builds and API integrations to launch faster</small></div>
+      <div>Entrepreneurs<small>From idea to a deployed, working product</small></div>
+      <div>Creators<small>Landing pages and automation for your audience and offers</small></div>
+      <div>Local shops<small>Sales, stock and expense tracking that works offline</small></div>
+      <div>Online brands<small>Performance, maintenance and new features</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="services-h">
+    <div class="sec-head">
+      <span class="tag">services</span>
+      <h2 id="services-h">What I can deliver this week</h2>
+      <p>No new training, no guesswork — these are services I can start on right away.</p>
+    </div>
+    <div class="services">
+      <div class="service"><span class="num">01</span><div><h3>Website fixes, maintenance &amp; performance</h3><p>Diagnose and fix bugs, speed up slow pages, and keep your site healthy.</p></div></div>
+      <div class="service"><span class="num">02</span><div><h3>Business websites &amp; landing pages</h3><p>Design and build a site that explains your offer and brings in enquiries.</p></div></div>
+      <div class="service"><span class="num">03</span><div><h3>Full-stack web applications</h3><p>Frontend, backend, database and deployment — one person, end to end.</p></div></div>
+      <div class="service"><span class="num">04</span><div><h3>Frontend &amp; responsive UI</h3><p>Interfaces that work properly on phones, tablets and desktops.</p></div></div>
+      <div class="service"><span class="num">05</span><div><h3>Backend &amp; REST APIs</h3><p>Server logic and APIs your product or partners can build on.</p></div></div>
+      <div class="service"><span class="num">06</span><div><h3>Database design &amp; management</h3><p>PostgreSQL schemas, security rules and migrations done properly.</p></div></div>
+      <div class="service"><span class="num">07</span><div><h3>Third-party API integrations</h3><p>Payments, email, messaging and other services wired into your product.</p></div></div>
+      <div class="service"><span class="num">08</span><div><h3>AI API integration</h3><p>Add practical AI features to an existing product or workflow.</p></div></div>
+      <div class="service"><span class="num">09</span><div><h3>Business workflow automation</h3><p>Replace repetitive manual steps with systems that run themselves.</p></div></div>
+      <div class="service"><span class="num">10</span><div><h3>UI/UX &amp; technical consulting</h3><p>Design implementation, architecture advice and problem-solving.</p></div></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <span class="tag">samples &amp; proof</span>
+      <h2 id="work-h">Built, shipped and live</h2>
+      <p>My proof is products you can open and code you can read — starting with the platform I founded and built end to end.</p>
+    </div>
+
+    <article class="featured">
+      <div class="featured-top">
+        <h3>Jèrè — Business Management Platform</h3>
+        <p class="sub">Founder &amp; Full-Stack Developer</p>
+        <p class="intro">Designed, developed and launched Jèrè, an offline-first platform that helps small businesses manage sales, expenses, inventory and business performance — even when connectivity drops.</p>
+        <div class="links">
+          <a class="chip-link" href="https://www.jèrè.com" target="_blank" rel="noopener">Open Jèrè ↗</a>
+          <a class="chip-link" href="https://github.com/Solfligh/solfligh-tech" target="_blank" rel="noopener">Solfligh Tech code on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="featured-grid">
+        <div>
+          <h4>Technology stack</h4>
+          <ul class="stack">
+            <li><b>Languages:</b> <span>TypeScript, SQL, Kotlin, Gradle</span></li>
+            <li><b>Frontend:</b> <span>Next.js 16 (App Router), React 19, Tailwind CSS 4</span></li>
+            <li><b>Backend:</b> <span>Next.js server routes, Supabase</span></li>
+            <li><b>Database:</b> <span>PostgreSQL, Row-Level Security, Supabase Auth</span></li>
+            <li><b>Infrastructure:</b> <span>Vercel, Supabase, GitHub</span></li>
+            <li><b>Offline:</b> <span>PWA, service workers, IndexedDB, background sync</span></li>
+            <li><b>Integrations:</b> <span>Paystack (currently disabled), Resend, Cloudflare Turnstile, WhatsApp deep links</span></li>
+            <li><b>Android:</b> <span>Trusted Web Activity, Bubblewrap, Google Play Console</span></li>
+            <li><b>Testing:</b> <span>Vitest, Playwright, pgTAP, PGlite, axe-core</span></li>
+            <li><b>Code quality:</b> <span>ESLint, TypeScript type checking</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Engineering highlights</h4>
+          <ul class="highlights">
+            <li><strong>Offline sales recording</strong> in IndexedDB, syncing automatically when connectivity returns.</li>
+            <li><strong>PostgreSQL data architecture</strong> with Row-Level Security and separate development and production environments.</li>
+            <li><strong>78 SQL migrations</strong> maintained as a clean, versioned history.</li>
+            <li><strong>Automated testing</strong> across browser, unit, database and accessibility layers.</li>
+            <li><strong>Android packaging</strong> of the web app for Google Play distribution.</li>
+            <li><strong>Scheduled weekly business summaries</strong> via Vercel Cron.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <div class="more-work">
+      <div class="work-card">
+        <h3>Solfligh Tech</h3>
+        <p>My company website — the home for my services and products, including Solfligh Cloud, API infrastructure for African businesses.</p>
+        <a href="https://solflightech.org" target="_blank" rel="noopener">solflightech.org ↗</a>
+      </div>
+      <div class="work-card">
+        <h3>GitHub — @Solfligh</h3>
+        <p>Open code you can inspect, including the Solfligh Tech repository. Screenshots, screen recordings and walkthroughs available on request.</p>
+        <a href="https://github.com/Solfligh" target="_blank" rel="noopener">github.com/Solfligh ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing-h">
+    <div class="sec-head">
+      <span class="tag">starting prices</span>
+      <h2 id="pricing-h">Three clear ways to start</h2>
+      <p>Fixed starting points with agreed scope before work begins. Final quotes depend on your requirements — confirmed in writing first.</p>
+    </div>
+    <div class="packages">
+      <article class="pkg">
+        <p class="pkg-name">Starter — Website Fix &amp; Tune-Up</p>
+        <p class="for">For a site that is broken, slow or misbehaving.</p>
+        <div class="price">$150 <small>fixed start</small></div>
+        <ul>
+          <li>Diagnose and fix one clearly defined issue</li>
+          <li>Performance check</li>
+          <li>Written summary of what changed</li>
+        </ul>
+        <div class="terms"><span>2–3 days</span><span>1 revision round</span></div>
+        <a class="btn btn-outline" href="mailto:support@solflightech.org?subject=Starter%20%E2%80%94%20Website%20Fix%20%26%20Tune-Up%20(%24150)">Book the Starter</a>
+      </article>
+
+      <article class="pkg featured-pkg">
+        <span class="popular">For most businesses</span>
+        <p class="pkg-name">Standard — Business Website / Landing Page</p>
+        <p class="for">For a business that needs a proper online presence.</p>
+        <div class="price">$500 <small>starting at</small></div>
+        <ul>
+          <li>Design and build</li>
+          <li>Responsive UI for phone and desktop</li>
+          <li>Contact / enquiry setup</li>
+          <li>Walkthrough when it is live</li>
+        </ul>
+        <div class="terms"><span>5–7 days</span><span>2 revision rounds</span></div>
+        <a class="btn btn-solid" href="mailto:support@solflightech.org?subject=Standard%20%E2%80%94%20Business%20Website%20%2F%20Landing%20Page%20(from%20%24500)">Book the Standard</a>
+      </article>
+
+      <article class="pkg">
+        <p class="pkg-name">Premium — API / AI Integration or Full-Stack Build</p>
+        <p class="for">For a product that needs real engineering depth.</p>
+        <div class="price">$1,500 <small>starting at</small></div>
+        <ul>
+          <li>API or AI integration with a working demo, or</li>
+          <li>A defined MVP: frontend, backend, database and deployment</li>
+          <li>Milestone-based delivery</li>
+        </ul>
+        <div class="terms"><span>2–4 weeks</span><span>2 revision rounds</span></div>
+        <a class="btn btn-outline" href="mailto:support@solflightech.org?subject=Premium%20%E2%80%94%20API%20%2F%20AI%20Integration%20or%20Full-Stack%20Build%20(from%20%241%2C500)">Book the Premium</a>
+      </article>
+    </div>
+    <p class="pricing-note">Typical projects run $500–$1,500, with larger builds scoped individually. Minimum engagement is $150. USD preferred for international clients.</p>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <div class="sec-head">
+      <span class="tag">how I work</span>
+      <h2 id="how-h">Clear terms, no surprises</h2>
+    </div>
+    <div class="how">
+      <div>
+        <h3>1 · Requirements first</h3>
+        <p>We agree the scope, price and timeline in writing before I start. No work without clear requirements and agreed terms.</p>
+      </div>
+      <div>
+        <h3>2 · Deposit + milestones</h3>
+        <p>An upfront deposit to begin, with the balance tied to milestones or delivery — you always know what you are paying for.</p>
+      </div>
+      <div>
+        <h3>3 · Payment options</h3>
+        <p>Payoneer, PayPal where available, or bank transfer. Nigerian clients can pay by local bank transfer.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Have a website to fix or a product to build?</h2>
+    <p>Tell me what you are working on and what is not working. I will reply with honest next steps and a clear starting price.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:support@solflightech.org?subject=Project%20enquiry%20for%20Solfligh">Email me to start →</a>
+      <button class="copy-btn" type="button" id="copyEmail">Copy email address</button>
+    </div>
+    <div class="email-line" id="emailText">support@solflightech.org</div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <h3>Morenikeji Odewale (Solfligh)</h3>
+        <p style="margin:0">Full-stack developer &amp; software engineer based in Lagos, Nigeria, working remotely worldwide (WAT, UTC+1).</p>
+      </div>
+      <div>
+        <h3>Find me</h3>
+        <ul>
+          <li>X — @solfligh</li>
+          <li>Instagram — @jereapp</li>
+          <li>TikTok — @getjere</li>
+          <li><a href="https://github.com/Solfligh" target="_blank" rel="noopener">GitHub — @Solfligh ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Background</h3>
+        <ul>
+          <li>Diploma in Web Design — New Horizons, 2019</li>
+          <li>Founder, Jèrè</li>
+          <li><a href="https://solflightech.org" target="_blank" rel="noopener">solflightech.org ↗</a></li>
+          <li><a href="mailto:support@solflightech.org">support@solflightech.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Morenikeji Odewale (Solfligh) · Solfligh Tech</div>
+  </footer>
+
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var btn = document.getElementById('copyEmail');
+  btn.addEventListener('click', function () {
+    var email = 'support@solflightech.org';
+    function done() {
+      btn.textContent = 'Copied ✓';
+      setTimeout(function () { btn.textContent = 'Copy email address'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
