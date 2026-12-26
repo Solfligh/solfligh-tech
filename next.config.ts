@@ -72,6 +72,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
+      // Short link to the founder's CV. Temporary (307) so the target can change.
+      {
+        source: "/cv",
+        destination: "/morenikeji-odewale-cv.pdf",
+        permanent: false,
+      },
+
       // Nice short link
       {
         source: "/fxco-pilot",
