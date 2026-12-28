@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // The founder's portfolio is one self-contained HTML file in public/.
+  async rewrites() {
+    return [{ source: "/portfolio", destination: "/portfolio.html" }];
+  },
+
   async redirects() {
     return [
       // -----------------------------
@@ -70,6 +75,13 @@ const nextConfig: NextConfig = {
         source: "/products/profitfx/:path*",
         destination: "https://fxco-pilot.solflightech.org",
         permanent: true,
+      },
+
+      // Short link to the founder's CV. Temporary (307) so the target can change.
+      {
+        source: "/cv",
+        destination: "/morenikeji-odewale-cv.pdf",
+        permanent: false,
       },
 
       // Nice short link
