@@ -2,7 +2,7 @@ import { getJereUrl, getJereGuideUrl } from "@/app/lib/jereDomain";
 import { getProduct } from "@/app/lib/products";
 import { SITE_URL } from "@/app/lib/site";
 
-export const JERE_REVIEWED = "2026-12-17";
+export const JERE_REVIEWED = "2026-12-28";
 export const JERE_DESCRIPTION = "Jèrè (Jere) is business management software for small businesses in Nigeria and across Africa. Know what your shop really makes, after every cost: record each sale and see what remains after the goods' cost and your expenses. Combine five business modes (Product, Online, Service, Deals and Production) to manage sales, stock, orders, delivery, jobs, invoices, deposits, deals, ingredients, costs and estimated profit. Product sales and other supported entries can be recorded offline.";
 export const JERE_OFFLINE_ANSWER = "Jèrè (Jere) helps small shops in Nigeria record sales without internet. Open Sell online first to save your products on that phone. Offline entries stay on the phone and send automatically when the connection returns. They count in your business records once sent.";
 export const jereOfflineSteps = [
@@ -89,6 +89,7 @@ export const jereFeatures = [
   { title: "Scan barcodes", text: "Scan a product's barcode to add it to a sale. Camera scanning works in Chrome on Android; a hand-held scanner works anywhere.", label: "Barcode scanning" },
   { title: "Print receipts on a Bluetooth printer", text: "Connect a 58 or 80 mm Bluetooth receipt printer and print a receipt after each sale. Works in Chrome on Android and in the Android app only.", label: "Receipt printers" },
   { title: "Know what is on the shelf", text: "Keep a stock list, record restocking and spot products running low before the next customer asks for them.", label: "Stock" },
+  { title: "Type your stock in plain words", text: "Write up to 30 products at a time, one on each line with the buying price, selling price and how many you have. Check the list Jèrè makes, correct anything that is wrong, then save. You get a warning if a selling price is below cost. For the owner or a manager; saving needs internet.", label: "Type your stock" },
   { title: "Keep expenses in the picture", text: "Record transport, electricity, rent and other business costs. Set reminders for expenses that come round regularly.", label: "Expenses" },
   { title: "Remember who owes you", text: "Keep customer debts and payments together. See what is still owed and send a reminder yourself.", label: "Customer debts" },
   { title: "Give your team the right access", text: "Invite a cashier or manager by code and choose what they can see. Cashiers can record sales without seeing your costs or profit.", label: "Team access" },
