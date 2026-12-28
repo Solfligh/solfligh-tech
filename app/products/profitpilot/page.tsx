@@ -13,8 +13,8 @@ export async function generateMetadata() {
   if (metadata.robots && typeof metadata.robots === "object" && metadata.robots.index === false) {
     return metadata;
   }
-  const title = "Jèrè (Jere) | Sales, Online Orders & Service Jobs";
-  const description = "Manage product sales, online orders, service jobs, invoices and returns with Jèrè for small businesses in Nigeria and across Africa. Includes offline entry for product sales.";
+  const title = "Jèrè (Jere) | Know What Your Shop Really Makes, After Every Cost";
+  const description = "Record each sale in a tap and see what remains after the goods' cost and your expenses, who owes you and what's running low. For small businesses in Nigeria and across Africa. Includes offline entry for product sales.";
   const icon = `${jereDomainEnabled() ? JERE_DOMAIN_ORIGIN : SITE_URL}${JERE_ICON_PATH}`;
   return {
     ...metadata,

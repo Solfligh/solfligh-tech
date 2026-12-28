@@ -46,11 +46,12 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
                 <p className="text-4xl font-bold tracking-tight">jèrè</p>
                 <span className="rounded-full border border-[#d4dccc] bg-[#f0f4ea] px-3 py-1.5 text-xs font-semibold text-[#456039]">{status}</span>
               </div>
-              <h1 className="mt-7 text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">Sales, online orders and service jobs.<br /><span className="text-[#5546e8]">Together in Jèrè.</span></h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#625c70] sm:text-lg">Run your shop, online sales or service work with Jèrè (Jere). Combine five business modes (Product, Online, Service, Deals and Production) to manage stock, orders, jobs, invoices, deals and payments alongside expenses and estimated profit. Built for small businesses in Nigeria and across Africa. Product sales can be recorded offline.</p>
+              <h1 className="mt-7 text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">Know what your shop really makes.<br /><span className="text-[#5546e8]">After every cost.</span></h1>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#625c70] sm:text-lg">Record each sale in a tap. Jèrè takes off what the goods cost you and your expenses, so you see what remains today, who owes you, and what’s running low. Works offline.</p>
               <a href="#offline" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#ccd9c2] bg-[#f0f4ea] px-4 py-2 text-sm font-semibold text-[#456039]"><span aria-hidden="true">↻</span> Product sales offline <span aria-hidden="true">↓</span></a>
               <div className="mt-8"><SignupLinks /></div>
-              <p className="mt-4 text-sm text-[#70697e]">Open for sign-up in early access.</p>
+              <p className="mt-4 text-sm text-[#70697e]">Free during our launch period. Open for sign-up.</p>
+              <a href="#business-modes" className="mt-2 block text-sm text-[#70697e] underline decoration-current/30 underline-offset-4">Also for online sellers, service businesses and makers: see business modes <span aria-hidden="true">↓</span></a>
               <Link href={getJereGuideUrl()} className="mt-4 inline-block text-sm font-semibold text-[#5546e8] underline underline-offset-4">Read the Jèrè product guide →</Link>
               <a href="#how-it-works" className="mt-8 inline-flex gap-2 text-sm font-medium text-[#5546e8]">See how Jèrè fits your day <span aria-hidden="true">↓</span></a>
             </div>
