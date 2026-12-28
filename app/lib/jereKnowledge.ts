@@ -3,6 +3,7 @@ import { getProduct } from "@/app/lib/products";
 import { SITE_URL } from "@/app/lib/site";
 
 export const JERE_REVIEWED = "2026-12-28";
+export const JERE_REVIEWED_LABEL = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(JERE_REVIEWED));
 export const JERE_DESCRIPTION = "Jèrè (Jere) is business management software for small businesses in Nigeria and across Africa. Know what your shop really makes, after every cost: record each sale and see what remains after the goods' cost and your expenses. Combine five business modes (Product, Online, Service, Deals and Production) to manage sales, stock, orders, delivery, jobs, invoices, deposits, deals, ingredients, costs and estimated profit. Product sales and other supported entries can be recorded offline.";
 export const JERE_OFFLINE_ANSWER = "Jèrè (Jere) helps small shops in Nigeria record sales without internet. Open Sell online first to save your products on that phone. Offline entries stay on the phone and send automatically when the connection returns. They count in your business records once sent.";
 export const jereOfflineSteps = [

@@ -7,7 +7,7 @@ import { listProjects } from "@/app/lib/projectStore";
 import { getProduct } from "@/app/lib/products";
 import { getJereUrl } from "@/app/lib/jereDomain";
 import { jereSearchPages, getJereSearchUrl } from "@/app/lib/jereSearchPages";
-import { JERE_AUDIENCE, JERE_DESCRIPTION, JERE_OFFLINE_ANSWER, JERE_REVIEWED, getJereGuideUrl, jereFeatures, jereQuestions, jereOfflineSteps, jereBusinessModes, jereModeSteps, jereWorkflowGuides } from "@/app/lib/jereKnowledge";
+import { JERE_AUDIENCE, JERE_DESCRIPTION, JERE_OFFLINE_ANSWER, JERE_REVIEWED, JERE_REVIEWED_LABEL, getJereGuideUrl, jereFeatures, jereQuestions, jereOfflineSteps, jereBusinessModes, jereModeSteps, jereWorkflowGuides } from "@/app/lib/jereKnowledge";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +42,7 @@ export default async function JereGuide() {
       <p className="mt-8 text-sm font-semibold text-[#7765be]">Live / Near Launch · Product guide</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Your guide to sales, online orders and service jobs.</h1>
       <p className="mt-6 text-lg leading-relaxed">{JERE_DESCRIPTION}</p>
-      <p className="mt-4 text-sm text-[#625c70]">Product information reviewed <time dateTime={JERE_REVIEWED}>27 October 2026</time> by SOLFLIGH TECH.</p>
+      <p className="mt-4 text-sm text-[#625c70]">Product information reviewed <time dateTime={JERE_REVIEWED}>{JERE_REVIEWED_LABEL}</time> by SOLFLIGH TECH.</p>
       <nav aria-label="Guide contents" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#5546e8]">
         <a href="#business-modes" className="underline underline-offset-4">Choose your modes</a>
         {jereWorkflowGuides.map(w=><a key={w.id} href={`#${w.id}`} className="underline underline-offset-4">{w.title}</a>)}
