@@ -15,6 +15,13 @@ export type TeamMember = {
 
 export const TEAM: TeamMember[] = [
   {
+    slug: "morenikeji-odewale",
+    name: "Morenikeji Odewale R",
+    role: "Founder | CEO",
+    photo: "/team/morenikeji-odewale.jpg",
+    photoAlt: "Morenikeji Odewale R",
+  },
+  {
     slug: "umar-abdulazeez",
     name: "Umar Abdulazeez M",
     role: "Operations & Team Coordination Lead",
