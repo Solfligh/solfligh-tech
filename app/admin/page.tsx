@@ -8,6 +8,7 @@ import PageHeader from "@/app/components/PageHeader";
 import Link from "next/link";
 import ProjectMediaCarousel, { type MediaItem } from "@/app/components/ProjectMediaCarousel";
 import ProjectGallery from "@/app/components/ProjectGallery";
+import { mediaFromPaths } from "@/app/lib/adminMedia";
 
 type DemoStatus = "none" | "demo" | "live";
 
@@ -164,18 +165,15 @@ export default function AdminPage() {
   const [loadingExisting, setLoadingExisting] = useState(false);
   /** The slug currently open for editing, or "" when creating something new. */
   const [loadedSlug, setLoadedSlug] = useState("");
+  /** Media as stored, because the form's box shows only the paths. */
+  const [loadedMedia, setLoadedMedia] = useState<MediaItem[]>([]);
 
   const statusPreset = STATUS_PRESETS[status] || STATUS_PRESETS["Upcoming"];
 
-  const parsedMedia: MediaItem[] = useMemo(() => {
-    const lines = clampLines(mediaText);
-    return lines.map((src) => {
-      const lower = src.toLowerCase();
-      const isVideo = lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".mov");
-      if (isVideo) return { type: "video", src };
-      return { type: "image", src, alt: `${name || slug} media` };
-    });
-  }, [mediaText, name, slug]);
+  const parsedMedia: MediaItem[] = useMemo(
+    () => mediaFromPaths(clampLines(mediaText), loadedMedia, name || slug),
+    [mediaText, loadedMedia, name, slug]
+  );
 
   const payload: ProjectPayload = useMemo(() => {
     const safeSlug = slug.trim().toLowerCase();
@@ -335,6 +333,7 @@ export default function AdminPage() {
     setDescription(p.description || "");
     setHighlightsText((p.highlights || []).join("\n"));
     setMediaText((p.media || []).map((m) => m.src).join("\n"));
+    setLoadedMedia(p.media || []);
     setExternalUrlText(p.externalUrl || "");
     setCtaLabelText(p.ctaLabel || "");
     // Reconstructed rather than stored: the form flag is expressed in the saved
@@ -355,6 +354,7 @@ export default function AdminPage() {
 
   /** Leave edit mode without touching what is stored. */
   function startNewProject() {
+    setLoadedMedia([]);
     setLoadedSlug("");
     setSlug("");
     setName("");

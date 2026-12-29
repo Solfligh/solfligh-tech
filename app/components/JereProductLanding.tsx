@@ -46,11 +46,12 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
                 <p className="text-4xl font-bold tracking-tight">jèrè</p>
                 <span className="rounded-full border border-[#d4dccc] bg-[#f0f4ea] px-3 py-1.5 text-xs font-semibold text-[#456039]">{status}</span>
               </div>
-              <h1 className="mt-7 text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">Sales, online orders and service jobs.<br /><span className="text-[#5546e8]">Together in Jèrè.</span></h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#625c70] sm:text-lg">Run your shop, online sales or service work with Jèrè (Jere). Combine three business modes to manage stock, orders, jobs, invoices and payments alongside expenses and estimated profit. Built for small businesses in Nigeria and across Africa. Product sales can be recorded offline with Plus.</p>
-              <a href="#offline" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#ccd9c2] bg-[#f0f4ea] px-4 py-2 text-sm font-semibold text-[#456039]"><span aria-hidden="true">↻</span> Product sales offline with Plus <span aria-hidden="true">↓</span></a>
+              <h1 className="mt-7 text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">Know what your shop really makes.<br /><span className="text-[#5546e8]">After every cost.</span></h1>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-[#625c70] sm:text-lg">Record each sale in a tap. Jèrè takes off what the goods cost you and your expenses, so you see what remains today, who owes you, and what’s running low. Works offline.</p>
+              <a href="#offline" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#ccd9c2] bg-[#f0f4ea] px-4 py-2 text-sm font-semibold text-[#456039]"><span aria-hidden="true">↻</span> Product sales offline <span aria-hidden="true">↓</span></a>
               <div className="mt-8"><SignupLinks /></div>
-              <p className="mt-4 text-sm text-[#70697e]">Open for sign-up in early access.</p>
+              <p className="mt-4 text-sm text-[#70697e]">Free during our launch period. Open for sign-up.</p>
+              <a href="#business-modes" className="mt-2 block text-sm text-[#70697e] underline decoration-current/30 underline-offset-4">Also for online sellers, service businesses and makers: see business modes <span aria-hidden="true">↓</span></a>
               <Link href={getJereGuideUrl()} className="mt-4 inline-block text-sm font-semibold text-[#5546e8] underline underline-offset-4">Read the Jèrè product guide →</Link>
               <a href="#how-it-works" className="mt-8 inline-flex gap-2 text-sm font-medium text-[#5546e8]">See how Jèrè fits your day <span aria-hidden="true">↓</span></a>
             </div>
@@ -66,19 +67,19 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
 
       <section className="border-b border-[#e5e0ef] bg-white py-6" aria-label="Built for your working day">
         <Container className="grid gap-4 text-center text-sm font-medium text-[#625c70] sm:grid-cols-3">
-          <a href="#business-modes">Product, online and service modes</a><a href="#offline" className="font-semibold text-[#5546e8]">Offline recording with Plus</a><p>Choose what each team member sees</p>
+          <a href="#business-modes">Five business modes</a><a href="#offline" className="font-semibold text-[#5546e8]">Offline recording</a><p>Choose what each team member sees</p>
         </Container>
       </section>
 
       <section id="business-modes" className="scroll-mt-28 border-b border-[#e5e0ef] py-16 sm:py-20">
-        <Container><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#7765be]">Choose how you work</p><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Three business modes. Combine what you need.</h2><p className="mt-5 max-w-3xl leading-relaxed text-[#625c70]">A shop can take WhatsApp orders and offer services too. Keep the same business and customer records, then choose the shortcuts that fit your day.</p><div className="mt-8 grid gap-5 md:grid-cols-3">{jereBusinessModes.map(mode=><article key={mode.id} className="rounded-2xl border border-[#e5e0ef] bg-white p-6"><h3 className="text-xl font-semibold">{mode.title}</h3><p className="mt-4 leading-relaxed text-[#625c70]">{mode.text}</p></article>)}</div><p className="mt-6 text-sm text-[#625c70]">Already using Jèrè? Open More → Business modes. Choosing a mode changes your shortcuts and keeps your existing records accessible in More. Service and online-order changes need internet.</p><Link href={`${getJereGuideUrl()}#business-modes`} className="mt-5 inline-block font-semibold text-[#5546e8] underline underline-offset-4">See mode setup and workflow steps →</Link></Container>
+        <Container><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#7765be]">Choose how you work</p><h2 className="mt-4 text-3xl font-semibold sm:text-4xl">Five business modes. Combine what you need.</h2><p className="mt-5 max-w-3xl leading-relaxed text-[#625c70]">A shop can take WhatsApp orders and offer services too. Keep the same business and customer records, then choose the shortcuts that fit your day.</p><div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{jereBusinessModes.map(mode=><article key={mode.id} className="rounded-2xl border border-[#e5e0ef] bg-white p-6"><h3 className="text-xl font-semibold">{mode.title}</h3><p className="mt-4 leading-relaxed text-[#625c70]">{mode.text}</p></article>)}</div><p className="mt-6 text-sm text-[#625c70]">Already using Jèrè? Open More → Business modes. Choosing a mode changes your shortcuts and keeps your existing records accessible in More. Service and online-order changes need internet.</p><Link href={`${getJereGuideUrl()}#business-modes`} className="mt-5 inline-block font-semibold text-[#5546e8] underline underline-offset-4">See mode setup and workflow steps →</Link></Container>
       </section>
 
       <section id="offline" className="scroll-mt-36 border-b border-[#e5e0ef] bg-[#f1eef8] py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#7765be]">Offline with Jèrè Plus</p>
+              <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#7765be]">Works offline</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Internet down?<br />Keep recording your business.</h2>
               <p className="mt-5 text-base leading-relaxed text-[#625c70]">A lost connection should not leave your next sale on a scrap of paper. Jèrè keeps entries on your phone and sends them automatically when you are back online.</p>
               <Link href={`${getJereGuideUrl()}#offline-walkthrough`} className="mt-6 inline-block text-sm font-semibold text-[#5546e8] underline underline-offset-4">Follow the offline sales walkthrough →</Link>
@@ -100,7 +101,7 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
               ["Reconnect and send", "Jèrè sends waiting entries automatically. They count in your business records once sent. Entries that need attention stay visible with a reason."],
             ].map(([title, text], index) => <li key={title} className="rounded-2xl border border-[#d8d1ed] p-5"><p className="text-xs font-semibold text-[#7765be]">0{index + 1}</p><h3 className="mt-3 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-[#625c70]">{text}</p></li>)}
           </ol>
-          <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#625c70]">Offline use is part of Plus; Basic works online. Saved views are the last copy on that phone. Mode changes, service jobs and invoices, online orders, delivery, returns and refunds need internet on both plans. Adding customers, changing existing prices or stock, cancelling sales and account changes also need internet. Keep the phone’s browser data until all waiting entries have been sent.</p>
+          <p className="mt-6 max-w-4xl text-sm leading-relaxed text-[#625c70]">Saved views are the last copy on that phone. Mode changes, service jobs and invoices, online orders, delivery, returns and refunds need internet. Adding customers, changing existing prices or stock, cancelling sales and account changes also need internet. Keep the phone’s browser data until all waiting entries have been sent.</p>
         </Container>
       </section>
 
@@ -158,7 +159,7 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
           <h2 className="text-3xl font-semibold sm:text-4xl">Build it into your daily routine.</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {[
-              ["Choose your modes", "Select Product Business, Online Business, Service Business or a combination. Choose one main workflow for your shortcuts."],
+              ["Choose your modes", "Select any of the five modes (Product, Online, Service, Deals and Production) or a combination. Choose one main workflow for your shortcuts."],
               ["Record the work and the money", "Record product sales, confirm orders or invoice service jobs. Track payments, deposits, costs and delivery as they happen."],
               ["Review what is earned and owed", "Check estimated profit, outstanding customer balances and refunds due. Compare product results and earned service income with assigned job costs."],
             ].map(([title, text], index) => (
