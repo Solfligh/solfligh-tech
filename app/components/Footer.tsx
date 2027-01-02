@@ -52,6 +52,7 @@ export default function Footer() {
           <div className="font-bold text-slate-950 mb-3">Company</div>
           <ul className="space-y-2 text-sm font-semibold text-slate-700">
             <li><Link href="/about">About</Link></li>
+            <li><Link href="/team">Team</Link></li>
             <li><Link href="/blog">Blog</Link></li>
             <li><Link href="/books">eBooks</Link></li>
             <li><Link href="/insights">Insights</Link></li>

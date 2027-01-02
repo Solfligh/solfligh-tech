@@ -16,6 +16,7 @@ const primaryLinks = [
 
 const moreLinks = [
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },
   { href: "/books", label: "eBooks" },
   { href: "/insights", label: "Insights" },
