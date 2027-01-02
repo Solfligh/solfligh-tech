@@ -1,6 +1,7 @@
 import { getJereUrl, getJereGuideUrl } from "@/app/lib/jereDomain";
 import { getProduct } from "@/app/lib/products";
 import { SITE_URL } from "@/app/lib/site";
+import { jereSocialLinks } from "@/app/lib/jereSocial";
 
 export const JERE_REVIEWED = "2026-12-28";
 export const JERE_REVIEWED_LABEL = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(JERE_REVIEWED));
@@ -142,6 +143,7 @@ export function jereApplicationSchema() {
     featureList: jereFeatures.map(f => `${f.label}: ${f.text}`),
     image: `${SITE_URL}/projects/profitpilot/today.jpg`,
     publisher: { "@type": "Organization", name: "SOLFLIGH TECH", url: SITE_URL },
+    sameAs: jereSocialLinks.map(link => link.href),
   };
 }
 
