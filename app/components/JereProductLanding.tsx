@@ -2,6 +2,7 @@ import { jereFeatures as features, jereQuestions as questions, jereApplicationSc
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/app/components/Container";
+import JereSocialLinks from "@/app/components/JereSocialLinks";
 import { getProduct } from "@/app/lib/products";
 import { listPostsByHub } from "@/app/lib/insightsStore";
 import { SITE_URL } from "@/app/lib/site";
@@ -184,7 +185,7 @@ export default function JereProductLanding({ status = "Live / Near Launch" }: { 
       </section>
 
       <section className="pb-16 sm:pb-24">
-        <Container><div className="rounded-3xl bg-[#211a3a] px-6 py-12 text-white sm:px-12 sm:py-16"><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#beb0fa]">Jèrè by SOLFLIGH TECH</p><h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">Give your next business day a clearer record.</h2><p className="mt-5 max-w-xl text-base text-[#d1c8e1]">Choose your business modes and start recording your sales, online orders or service jobs. Open for sign-up in early access.</p><div className="mt-8"><SignupLinks dark /></div></div></Container>
+        <Container><div className="rounded-3xl bg-[#211a3a] px-6 py-12 text-white sm:px-12 sm:py-16"><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#beb0fa]">Jèrè by SOLFLIGH TECH</p><h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">Give your next business day a clearer record.</h2><p className="mt-5 max-w-xl text-base text-[#d1c8e1]">Choose your business modes and start recording your sales, online orders or service jobs. Open for sign-up in early access.</p><div className="mt-8"><SignupLinks dark /></div><div className="mt-6 flex flex-wrap items-center gap-x-5 text-sm text-[#d1c8e1]"><p>See jèrè in action:</p><JereSocialLinks only={["tiktok", "youtube"]} className="text-white" /></div></div></Container>
       </section>
 
       {articles.length > 0 ? <section className="border-t border-[#e5e0ef] bg-white py-14"><Container><div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-2xl font-semibold">Make sense of your business numbers.</h2><Link href={`${SITE_URL}/insights/profitpilot`} className="text-sm font-semibold text-[#5546e8] underline underline-offset-4">Jèrè insights →</Link></div><div className="mt-8 grid gap-6 md:grid-cols-3">{articles.map((article) => <Link key={article.href} href={`${SITE_URL}${article.href}`} className="rounded-2xl border border-[#e5e0ef] p-6 transition hover:border-[#a99ce0]"><p className="text-xs font-medium text-[#7765be]">{article.tag}</p><h3 className="mt-3 text-lg font-semibold">{article.title}</h3><p className="mt-3 text-sm text-[#625c70]">{article.description}</p><span className="mt-5 inline-block text-sm font-semibold text-[#5546e8]">Read article →</span></Link>)}</div></Container></section> : null}

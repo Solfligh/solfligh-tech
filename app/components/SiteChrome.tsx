@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { useSelectedLayoutSegments } from "next/navigation";
 import CookieSettings from "@/app/components/CookieSettings";
+import JereSocialLinks from "@/app/components/JereSocialLinks";
 import { getJereUrl, getJereGuideUrl } from "@/app/lib/jereDomain";
 import { getProduct } from "@/app/lib/products";
 
@@ -67,6 +68,10 @@ export function SiteFooter({ children }: { children: ReactNode }) {
           <CookieSettings />
         </nav>
       </div>
+      <nav aria-label="Follow jèrè" className="mx-auto flex max-w-6xl flex-col gap-x-6 gap-y-1 px-4 pb-8 sm:flex-row sm:items-center">
+        <p className="shrink-0 text-sm font-semibold text-[#201c33]">Follow jèrè</p>
+        <JereSocialLinks />
+      </nav>
     </footer>
   );
 }
